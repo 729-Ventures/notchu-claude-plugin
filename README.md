@@ -1,17 +1,27 @@
 # Notchu plugin for Claude Code
 
-Shows your Claude Code sessions in the Mac notch with [Notchu](https://github.com/729-Ventures/notchu-releases),
+Shows your Claude Code sessions in the Mac notch with [Notchu](https://gvaala.com/notchu/),
 and lets you approve or deny Claude Code's permission requests from the notch.
 
-The plugin adds Claude Code `http` hooks that POST each hook event to Notchu on your own Mac
-(`http://127.0.0.1:47615/hooks/claude-code`). Nothing leaves your Mac. If Notchu is not running,
-the request fails at once and Claude Code carries on as usual, showing its own permission prompt.
+The plugin adds Claude Code command hooks that send each hook event with `/usr/bin/curl` to a
+private socket inside Notchu's own app container
+(`~/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock`), not to a network port.
+Nothing leaves your Mac. If Notchu is not running, the request fails at once and Claude Code
+carries on as usual, showing its own permission prompt.
+
+## If you installed 1.0.0
+
+Update now: run `claude plugin marketplace update notchu-claude-plugin`, then
+`claude plugin update notchu@notchu-claude-plugin`, and restart your Claude Code sessions.
+Version 1.0.0 sent prompts, tool input and your token to a network port on your Mac. When Notchu was
+not using that port, another program on the same Mac could have used it to read them, or to approve
+requests. Version 1.1.0 uses the private socket above instead.
 
 ## Requirements
 
 - Claude Code **2.1.89 or later** (`claude --version`; update with `claude update`).
-- Notchu running, with **Live approvals** switched on in Settings → Agents. The **Claude Code hooks**
-  section there shows the address Notchu listens on.
+- Notchu from the Mac App Store running, with **Live approvals** switched on in Settings → Agents.
+  The **Claude Code hooks** section there shows the socket Notchu listens on.
 
 ## Install
 
@@ -35,7 +45,7 @@ token included. Merge its `"hooks"` entries into the `"hooks"` section of your
 
 The JSON Claude Code gives every hook (session id, working directory, tool name and input), plus
 these headers so the notch can point you back to the right terminal: `TERM_PROGRAM`,
-`TERM_SESSION_ID`, `ITERM_SESSION_ID`, `TMUX`, `TMUX_PANE`. An unset variable is sent empty.
+`TERM_SESSION_ID`, `ITERM_SESSION_ID`, `TMUX`, `TMUX_PANE`. An unset variable is not sent.
 
 ## Notes
 
@@ -43,9 +53,7 @@ these headers so the notch can point you back to the right terminal: `TERM_PROGR
   approval window, so changing the window in Notchu never needs a plugin update. Every other hook
   times out after 10 seconds: Notchu answers those at once, so a stuck Notchu can never hold up
   your prompts or tools for long.
-- The plugin always uses port 47615. If Notchu had to use another port (Settings → Agents shows
-  it), use the copy-snippet instead.
-- If you change the token in Notchu, update `NOTCHU_HOOK_TOKEN` too.
+- If the token in Notchu ever changes, update `NOTCHU_HOOK_TOKEN` too.
 
 ## For maintainers
 

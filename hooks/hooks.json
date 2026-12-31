@@ -1,23 +1,14 @@
 {
-  "description": "Notchu: show Claude Code sessions in the notch and approve or deny permission requests there. Needs the Notchu app running with Live approvals on, and NOTCHU_HOOK_TOKEN set.",
+  "description": "Notchu: show Claude Code sessions in the notch and approve or deny permission requests there. Needs the Notchu app from the Mac App Store running with Live approvals on, and NOTCHU_HOOK_TOKEN set.",
   "hooks": {
     "SessionStart": [
       {
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -27,18 +18,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -48,18 +30,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -69,18 +42,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -90,18 +54,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -111,18 +66,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -132,18 +78,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 605,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 605
           }
         ]
       }
@@ -153,18 +90,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -174,18 +102,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -195,18 +114,21 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -216,18 +138,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -237,18 +150,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
@@ -258,18 +162,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47615/hooks/claude-code",
-            "timeout": 10,
-            "headers": {
-              "Authorization": "Bearer ${NOTCHU_HOOK_TOKEN}",
-              "X-Notchu-Term-Program": "${TERM_PROGRAM}",
-              "X-Notchu-Term-Session-Id": "${TERM_SESSION_ID}",
-              "X-Notchu-Iterm-Session-Id": "${ITERM_SESSION_ID}",
-              "X-Notchu-Tmux": "${TMUX}",
-              "X-Notchu-Tmux-Pane": "${TMUX_PANE}"
-            },
-            "allowedEnvVars": ["NOTCHU_HOOK_TOKEN", "TERM_PROGRAM", "TERM_SESSION_ID", "ITERM_SESSION_ID", "TMUX", "TMUX_PANE"]
+            "type": "command",
+            "command": "/usr/bin/curl -q -sf --noproxy '*' --unix-socket \"$HOME/Library/Containers/com.seven2nine.notchu/Data/notchu-hook.sock\" -H 'Content-Type: application/json' -H 'Expect:' -H \"Authorization: Bearer ${NOTCHU_HOOK_TOKEN}\" -H \"X-Notchu-Term-Program: ${TERM_PROGRAM}\" -H \"X-Notchu-Term-Session-Id: ${TERM_SESSION_ID}\" -H \"X-Notchu-Iterm-Session-Id: ${ITERM_SESSION_ID}\" -H \"X-Notchu-Tmux: ${TMUX}\" -H \"X-Notchu-Tmux-Pane: ${TMUX_PANE}\" --data-binary @- http://localhost/hooks/claude-code || true",
+            "timeout": 10
           }
         ]
       }
